@@ -1,5 +1,6 @@
 {
   "name": "skill-bundles",
+  "license": "SEE LICENSE IN LICENSE",
   "private": true,
   "type": "module",
   "scripts": {

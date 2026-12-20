@@ -236,6 +236,15 @@ test("a router uses block YAML and retains metadata with generated license and a
   expect(metadata(text).data.license).toBe("MIT");
 });
 
+test("a bundle with no sources defaults to the template's LicenseRef-MITNC-1.0 license", () => {
+  const f = setup();
+  write(resolve(f.repo, "bundles/writing/bundle.json"), `${JSON.stringify({ sources: [] }, null, 2)}\n`);
+  write(resolve(f.repo, "bundles/writing/SKILL.md"), "---\nname: writing\ndescription: Load this skill before you write docs. Covers prose and docs.\n---\n\n# Writing\n\nLocal instructions.\n");
+  sync(f.repo, { update: true });
+  const text = readFileSync(resolve(f.repo, "skills/writing/SKILL.md"), "utf8");
+  expect(metadata(text).data.license).toBe("LicenseRef-MITNC-1.0");
+});
+
 test("a symlink named .git is rejected before metadata directory filtering", () => {
   const f = setup();
   const directory = resolve(f.root, "links"); mkdirSync(directory);
