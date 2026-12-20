@@ -29,7 +29,7 @@ try {
     const file = safePath(workspace, path);
     if (!lstatSync(file).isFile()) throw new Error(`License is not a regular file: ${path}`);
     const text = readFileSync(file, "utf8");
-    const spdx = /Permission is hereby granted, free of charge/.test(text) ? "MIT" : /Apache License/.test(text) ? "Apache-2.0" : "Review required";
+    const spdx = /MITNC-1\.0|LicenseRef-MITNC-1\.0/.test(text) ? "LicenseRef-MITNC-1.0" : /Permission is hereby granted, free of charge/.test(text) ? "MIT" : /Apache License/.test(text) ? "Apache-2.0" : "Review required";
     console.log(JSON.stringify({ license: path, spdx, heading: text.split("\n").slice(0, 3).join(" ") }));
   }
 } finally { rmSync(workspace, { recursive: true, force: true }); }

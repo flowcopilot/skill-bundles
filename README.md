@@ -60,4 +60,4 @@ See [DEVELOPMENT.md](DEVELOPMENT.md) for the config and review loop. The optiona
 
 ## Credit and licenses
 
-The generic helpers, checks, workflows, and benchmark come from [flowcopilot/skills](https://github.com/flowcopilot/skills). Their authors release them in this template under the [MIT license](LICENSE). Imported instructions retain their source licenses. [NOTICE.md](NOTICE.md) lists each source revision and local replacement.
+The generic helpers, checks, workflows, and benchmark come from [flowcopilot/skills](https://github.com/flowcopilot/skills). Their authors release them in this template under the [MIT + NO CLAUDE License (MITNC-1.0)](LICENSE). Imported instructions retain their source licenses. [NOTICE.md](NOTICE.md) lists each source revision and local replacement.

@@ -121,7 +121,7 @@ export function patchGeneratedFile(file: string, changes: NonNullable<Source["re
 }
 export function frontmatter(template: string, sources: Source[], settings: Settings) {
   const { data, body } = metadata(template);
-  data.license = [...new Set(sources.map((source) => source.license.spdx))].sort().join(" AND ") || "MIT";
+  data.license = [...new Set(sources.map((source) => source.license.spdx))].sort().join(" AND ") || "LicenseRef-MITNC-1.0";
   data.metadata = { ...(data.metadata ?? {}), author: settings.author };
   return `---\n${Bun.YAML.stringify(data, null, 2).trimEnd()}\n---\n${body}`;
 }
